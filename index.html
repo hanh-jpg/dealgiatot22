@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tạo Link Shopee</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#ff7a18,#ff4d4d);
+    text-align:center;
+    padding:20px;
+    color:#fff;
+}
+.box{
+    background:#fff;
+    color:#000;
+    padding:20px;
+    border-radius:12px;
+    max-width:400px;
+    margin:auto;
+}
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    background:#ff4d4d;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+#ketqua{
+    margin-top:20px;
+    word-break:break-all;
+}
+a{
+    color:red;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<h2>🔥 Tạo Link Shopee 🔥</h2>
+
+<div class="box">
+
+<input id="linkgoc" placeholder="Dán link Shopee vào đây">
+
+<button onclick="taolink()">Tạo Link Ngay</button>
+
+<div id="ketqua"></div>
+
+</div>
+
+<script>
+function taolink(){
+
+var goc = document.getElementById("linkgoc").value;
+
+if(goc == ""){
+    alert("Dán link Shopee vào đã!");
+    return;
+}
+
+// ID của bạn (đổi nếu cần)
+var aff = "17321500379";
+
+// tạo link aff
+var link = "https://s.shopee.vn/api/v4/redirect?affiliate_id=" + aff + "&url=" + encodeURIComponent(goc) + "&sub_id=fb&deep_and_deferred=1";
+
+// hiển thị
+document.getElementById("ketqua").innerHTML =
+"<a href='"+link+"' target='_blank'>👉 MỞ LINK</a><br><br>" + link;
+
+}
+</script>
+
+</body>
+</html>
